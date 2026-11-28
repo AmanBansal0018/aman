@@ -1,0 +1,27 @@
+name: DocSync documentation drift check
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  docsync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Analyze changed code against documentation
+        env:
+          DOCSYNC_BASE: ${{ github.event.pull_request.base.sha }}
+          DOCSYNC_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/pr-check.js
+      - name: Upload DocSync report
+        uses: actions/upload-artifact@v4
+        with:
+          name: docsync-pr-report
+          path: docsync-pr-report.json
+          if-no-files-found: warn

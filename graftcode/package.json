@@ -1,0 +1,7 @@
+{
+  "name": "docsync-graftcode-receiver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Graftcode Receiver module exposing DocSync AI analysis capabilities",
+  "main": "receiver.js"
+}
